@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <base target="_top">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    html{-webkit-text-size-adjust:100%;text-size-adjust:100%;-moz-text-size-adjust:100%}
+    *{box-sizing:border-box}
+    body{margin:0;font-family:"Noto Sans TC","Microsoft JhengHei",Arial,sans-serif;background:linear-gradient(180deg,#fff8ec 0%,#fff3e0 35%,#fffaf5 100%);color:#3f2a1d}
+    .container{max-width:980px;margin:auto;padding:28px 18px}
+    .hero{background:linear-gradient(135deg,#f4a83c,#f57b43);color:#fff;padding:34px;border-radius:26px;margin-bottom:22px;box-shadow:0 20px 45px rgba(193,91,42,.22);text-align:center}
+    .hero h1{margin:0 0 10px;font-size:39px;letter-spacing:1px}.hero p{margin:0;opacity:.95;line-height:1.7}
+    .info{background:#fff7ed;border-left:6px solid #f59e0b;border-radius:18px;padding:18px 20px;margin-bottom:22px;line-height:1.75;color:#5c4033;box-shadow:0 8px 20px rgba(111,78,55,.06)}
+    .card{background:#fff;border:1px solid #f2dfcc;border-radius:22px;padding:26px;margin-bottom:22px;box-shadow:0 12px 28px rgba(111,78,55,.08)}
+    h2{margin:0 0 18px;color:#b45309;font-size:27px}.section-title{font-weight:900;color:#b45309;margin-bottom:10px}
+    label{display:block;margin-top:14px;margin-bottom:6px;font-weight:700;font-size:19px}.required{color:#dc2626;margin-left:3px}.help{font-size:18px;color:#806658;line-height:1.6;margin:4px 0 8px}.note{font-size:18px;color:#b45309;line-height:1.6;margin-top:8px}
+    input,select,textarea{width:100%;padding:11px 12px;border:1px solid #ead6c3;border-radius:12px;font-size:20px;background:#fff}input:focus,select:focus,textarea:focus{outline:none;border-color:#f59e0b;box-shadow:0 0 0 4px rgba(245,158,11,.14)}input:disabled{background:#f7f1eb;color:#a78b7b;cursor:not-allowed}.grid{display:grid;grid-template-columns:1fr;gap:18px}.grid2{display:grid;grid-template-columns:1fr;gap:12px}
+    .radio-card{border:1px solid #f1ddc8;background:#fffbf7;border-radius:16px;padding:14px;margin:10px 0;display:flex;gap:10px;align-items:flex-start;overflow:hidden}.radio-card input[type=radio]{width:auto;margin-top:3px;flex-shrink:0}.radio-card>div{min-width:0}.radio-title{font-weight:800;color:#5b3727}.radio-desc{font-size:18px;color:#806658;line-height:1.55;margin-top:4px}
+    .consent{background:#fff7ed;border:1px solid #fed7aa}.consent a{color:#b45309;font-weight:800}.check-row{display:flex;gap:10px;align-items:center;margin-top:14px;font-weight:700}.check-row input{width:auto}
+    .conditional{display:none;margin-top:16px;padding:16px;border-radius:16px;background:#fffbf7;border:1px solid #ead6c3}
+    .gift-banner{width:100%;border-radius:18px;display:block;border:1px solid #f4d6a0;margin-bottom:22px}
+    .gift-intro{font-size:21px;line-height:1.9;color:#5c4033;margin:0 0 22px}.gift-gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.product-card{border:1px solid #f2dfcc;border-radius:18px;overflow:hidden;background:#fffdf9;box-shadow:0 8px 16px rgba(111,78,55,.05)}.product-card img{width:100%;height:210px;object-fit:contain;background:#fff;display:block}.product-card-body{padding:14px}.product-card h3{font-size:22px;color:#9a3412;margin:0 0 7px}.product-card p{font-size:18px;line-height:1.7;color:#6b4a3b;margin:0}.product-price{font-weight:900;color:#c2410c;margin:8px 0}
+    .plans{display:grid;grid-template-columns:1fr;gap:14px}.plan-row{display:grid;grid-template-columns:1fr 145px;gap:16px;align-items:center;border:1px solid #ead6c3;border-radius:18px;padding:16px;background:#fff;transition:.15s}.plan-row:hover{background:#fffaf4;border-color:#f2a65a;box-shadow:0 8px 18px rgba(111,78,55,.06)}.plan-row.soldout{background:#faf5ef;color:#a78b7b;border-color:#eee4da}.gift{font-size:22px;font-weight:900;color:#5b3727}.amount{font-weight:900;color:#9a3412;margin-top:8px}.stock{margin-top:8px;font-size:18px;color:#806658;font-weight:800}.soldout .gift,.soldout .amount,.soldout .stock{color:#a78b7b}.qty-select{width:100%;min-width:110px}
+    .high-tier-box{margin-top:26px;padding:20px;border:1px solid #f2c17d;background:#fffbf4;border-radius:18px}.high-tier-heading{font-weight:900;color:#9a3412;font-size:23px;margin-bottom:6px}.shared-stock{background:#fff1d6;color:#9a3412;border-radius:12px;padding:11px 13px;font-weight:800;font-size:19px;margin:14px 0}.tier-reward{font-size:18px;line-height:1.65;color:#7c4d2b;margin-top:6px}
+    .total-box{background:#fff6e7;border:1px solid #f7cf91;border-radius:18px;text-align:center;padding:20px;margin-bottom:18px}.total-box .label{font-size:20px;color:#806658}.total-box .price{font-size:41px;font-weight:900;color:#c2410c;margin-top:6px}
+    .donate-input-wrap{margin-bottom:18px;padding:16px;border:1px solid #ead6c3;border-radius:18px;background:#fffbf7}.payment-detail{display:none;margin-top:14px}.error-box{display:none;background:#fef2f2;border:1px solid #fecaca;color:#991b1b;border-radius:16px;padding:16px;margin-bottom:18px;line-height:1.7}.success-box{display:none;background:#f0fdf4;border:1px solid #86efac;border-radius:22px;padding:28px;margin-top:22px;line-height:1.8}.success-title{text-align:center;font-size:33px;color:#15803d;font-weight:900}.success-card{background:#fff;border:1px solid #dcfce7;border-radius:18px;padding:18px;margin-top:18px}.pay-guide{background:#fff6e7;border:1px solid #f7cf91;border-radius:18px;padding:18px;margin-top:18px}
+    button{width:100%;padding:15px;border:none;border-radius:14px;background:linear-gradient(135deg,#f59e0b,#ea580c);color:white;font-size:22px;font-weight:900;cursor:pointer;box-shadow:0 12px 22px rgba(234,88,12,.22)}button:hover{transform:translateY(-1px)}button:disabled{cursor:not-allowed;opacity:.7;transform:none}
+    @media(max-width:850px){.grid,.grid2,.plans{grid-template-columns:1fr}.plan-row{grid-template-columns:1fr}.gift-gallery{grid-template-columns:1fr}.product-card img{height:230px}.hero h1{font-size:33px}.card{padding:20px}.container{padding:16px}
+      body{font-size:22px}
+      .hero p{font-size:22px}
+      .info{font-size:21px}
+      h2{font-size:29px}
+      label{font-size:21px}
+      .help,.note{font-size:20px}
+      input,select,textarea{font-size:22px;padding:14px 14px}
+      .radio-title{font-size:22px}
+      .radio-desc{font-size:20px}
+      .gift-intro{font-size:22px}
+      .product-card h3{font-size:23px}
+      .product-card p{font-size:19px}
+      .product-price{font-size:21px}
+      .gift,.amount,.stock{font-size:22px}
+      .high-tier-heading{font-size:24px}
+      .shared-stock,.tier-reward{font-size:20px}
+      .total-box .label{font-size:21px}
+      .total-box .price{font-size:43px}
+      button{font-size:23px;padding:18px}
+      .check-row{font-size:21px}
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+  <div class="hero">
+    <h1>🎁 長庚大學愛心捐款暨紀念品預選系統</h1>
+    <p>您的每一份捐款，都將化作照亮學子夢想的微光。</p>
+  </div>
+
+  <div class="info">
+    <b>捐款說明與聯絡資訊</b><br>
+    本捐款單為長庚大學高教深耕計畫經濟文化不利學生獎助學金應用專帳。<br>
+    若有任何問題，請聯絡長庚大學秘書室－校友服務，將由專人為您服務。<br>
+    ◎捐款問題：電話：(03)211-8800 轉 5426／3988<br>
+    E-mail：alumni@mail.cgu.edu.tw、chiaulin@cgu.edu.tw<br>
+    ◎紀念品寄送：林小姐（分機：5751）E-mail：haoyi@mail.cgu.edu.tw<br>
+    ◎紀念品換貨：林小姐（分機：5801）E-mail：cflin@mail.cgu.edu.tw
+  </div>
+
+  <div class="card">
+    <h2>紀念品介紹</h2>
+    <img class="gift-banner" src="https://drive.google.com/thumbnail?id=1TODOgrBho2nMwtETyUSQa2gZn0zy1dE_&sz=w2000" alt="微光照亮夢想，暖伴一路同行">
+    <p class="gift-intro">每一件紀念品，不僅承載著長庚的美好回憶，更象徵著對教育的支持與傳承。您的每一份捐款，都將化作照亮學子夢想的微光，陪伴他們勇敢追夢、穩健前行，讓溫暖與希望在長庚持續傳遞。</p>
+    <div class="gift-gallery">
+      <article class="product-card">
+        <img src="https://drive.google.com/thumbnail?id=1ktCxC9iOzQ2dH_GpDWH_gexVL71bwWS0&sz=w2000" alt="長庚微光小燈箱">
+        <div class="product-card-body"><h3>長庚微光小燈箱</h3><div class="product-price">尺寸：4×5.7×2 CM</div><p>在每個挑燈夜讀的夜晚，這盞微光陪伴著長庚學子前行。您的支持，化作一束不滅的光，溫柔照亮他們追逐夢想的方向。</p></div>
+      </article>
+      <article class="product-card">
+        <img src="https://drive.google.com/thumbnail?id=19DqxeodQGzkYsDNBHyVU61U5MKTJWTkn&sz=w2000" alt="長庚暖伴熊">
+        <div class="product-card-body"><h3>長庚暖伴熊</h3><div class="product-price">尺寸：13×9 CM</div><p>靜靜守候左右，您的心意也將成為長庚學子最溫柔的依靠，在努力與迷惘之間，始終有人同行。</p></div>
+      </article>
+      <article class="product-card">
+        <img src="https://drive.google.com/thumbnail?id=133baKjNI4IcHEBz5iVcQT_nJ9wbUyMZo&sz=w2000" alt="長庚暖心杯">
+        <div class="product-card-body"><h3>長庚暖心杯</h3><div class="product-price">容量：500 ML</div><p>喝水時不忘青蔥歲月。您的每一份支持，都像這只杯子一樣，將溫暖恆久地留給長庚的學弟妹。</p></div>
+      </article>
+    </div>
+  </div>
+
+  <div class="card consent">
+    <h2>一、個人資料提供同意</h2>
+    <p>請閱讀以下同意書內容，以授權您的個人資料於長庚大學執行捐款統計、報部、刊登捐款紀錄及校友聯誼相關事宜使用。<span class="required">*</span></p>
+    <a href="https://www.cgu.edu.tw/secretariat/ServerFile/GetByKindEditor/bd512936-7d95-41e3-98ae-aa08e9207862?subjectId=71049" target="_blank">個人資料提供同意書</a>
+    <div class="check-row"><input type="checkbox" id="personalConsent"><span>我已閱讀並接受上述同意書內容</span></div>
+  </div>
+
+  <div id="errorBox" class="error-box"></div>
+
+  <div class="card">
+    <h2>二、基本資料</h2>
+    <div class="grid">
+      <div><label>捐款單位／捐款者<span class="required">*</span></label><input id="name" placeholder="請輸入姓名或單位"></div>
+      <div><label>校內捐款者所屬單位</label><input id="internalUnit" placeholder="非必填，長庚校內教職員生可填寫所屬單位"></div>
+      <div><label>手機號碼或其他聯絡市話<span class="required">*</span></label><div class="help">市話請填寫：區碼＋電話號碼</div><input id="phone" placeholder="例如：0912345678 或 03-2118800"></div>
+      <div><label>電子郵件地址<span class="required">*</span></label><input id="email" placeholder="例如：example@gmail.com"></div>
+    </div>
+    <div class="grid">
+      <div><label>捐款者身分<span class="required">*</span></label><select id="identity" onchange="updateIdentity()"><option value="">請選擇</option><option>校友</option><option>教職員</option><option>在校生</option><option>在校生家長</option><option>企業／機構</option><option>社會人士</option><option>其他</option></select>
+      <div id="alumniBlock" class="conditional"><label>畢業系所<span class="required">*</span></label><input id="alumniDept" placeholder="請輸入畢業系所"></div>
+      </div>
+      <div><label>推薦人</label><div class="help">如您是透過本校人員分享募款資訊而進行捐款，請填寫推薦人姓名。</div><input id="referrer" placeholder="請填寫推薦人姓名／系所"></div>
+    </div>
+    <label>是否同意公開姓名及捐款金額於本校網頁上？<span class="required">*</span></label>
+    <div class="radio-card"><input type="radio" name="publicCredit" value="同意"><div class="radio-title">同意</div></div>
+    <div class="radio-card"><input type="radio" name="publicCredit" value="以長庚人名義"><div class="radio-title">以長庚人名義</div></div>
+
+    <label>收據抬頭名稱<span class="required">*</span></label>
+    <div class="help">捐贈可列舉為個人綜所稅 20%、企業營利所得稅總額 10%。<br>
+    （建議本校教職員，與家屬分享助人善心，收據抬頭得開立家屬姓名，報稅家戶內成員不影響抵稅，可享有教育部1:1同額補助，將您的愛心加倍放大。）
+    </div>
+    <div class="radio-card"><input type="radio" name="receiptTitleType" value="same" onchange="updateReceiptTitle()"><div><div class="radio-title">同捐款單位／捐款者</div></div></div>
+    <div class="radio-card"><input type="radio" name="receiptTitleType" value="other" onchange="updateReceiptTitle()"><div style="width:100%;min-width:0"><div class="radio-title">其他：</div><input id="receiptTitle" placeholder="請輸入收據抬頭名稱" disabled style="width:100%;min-width:0;box-sizing:border-box"></div></div>
+  </div>
+
+  <div class="card">
+    <h2>三、收據寄送方式</h2>
+    <label>收據寄送方式<span class="required">*</span></label>
+    <div class="radio-card"><input type="radio" name="receiptMethod" value="不寄紙本收據" onchange="updateReceiptMethod()"><div><div class="radio-title">不寄紙本收據</div><div class="radio-desc">仍保有捐款紀錄，日後如需紙本收據，可來電03-2118800-5426/3988申請補發。</div></div></div>
+    <div class="radio-card"><input type="radio" name="receiptMethod" value="寄送紙本收據" onchange="updateReceiptMethod()"><div><div class="radio-title">寄送紙本收據</div><div class="radio-desc">請填寫下方寄送地址。</div></div></div>
+    <div class="radio-card"><input type="radio" name="receiptMethod" value="內部信封寄送" onchange="updateReceiptMethod()"><div><div class="radio-title">內部信封寄送</div><div class="radio-desc">僅限長庚體系教職員生，請於下方寄送地址填上單位名。</div></div></div>
+    <div class="radio-card"><input type="radio" name="receiptMethod" value="上傳國稅局不寄送紙本收據" onchange="updateReceiptMethod()"><div><div class="radio-title">上傳國稅局不寄送紙本收據</div><div class="radio-desc">必填以下身份證字號；公司企業／團體不適用。</div></div></div>
+    <div id="addressBlock" class="conditional"><label id="addressLabel">收據寄送地址<span class="required">*</span></label><input id="receiptAddress" placeholder="請輸入寄送地址或單位名稱"></div>
+    <div id="idBlock" class="conditional"><label>身份證字號<span class="required">*</span></label><input id="idNumber" placeholder="例如：A123456789"></div>
+  </div>
+
+  <div class="card">
+    <h2>四、捐款回饋方案</h2>
+    <div class="help">請選擇各回饋方案的申請組數，系統會自動計算最低捐款金額；捐款 1 萬元以上長庚大學感謝狀一只， 10 萬以上致贈長庚紀念座。</div>
+    <div id="planContainer" class="plans">載入紀念品方案中...</div>
+    
+
+    <label>紀念品領取方式<span class="required">*</span></label>
+    <div class="radio-card"><input type="radio" name="pickupMethod" value="工學大樓1樓深耕展示室前領取" onchange="updatePickupMethod()"><div><div class="radio-title">工學大樓1樓深耕展示室前領取</div><div class="radio-desc">時間：9/14－10/2(不含假日)　11:00－13:00</div></div></div>
+    <div class="radio-card"><input type="radio" name="pickupMethod" value="系辦、行政單位領取" onchange="updatePickupMethod()"><div style="width:100%"><div class="radio-title">系辦、行政單位領取</div><div id="pickupUnitBlock" class="conditional" style="display:none;margin-top:10px;padding:0;border:none;background:none"><input id="pickupUnit" placeholder="請輸入單位"><input id="pickupCampusUnit" placeholder="請輸入欲領取紀念品之校內單位(如:OO系辦、OO處室)" style="margin-top:10px"><input id="pickupPickerName" placeholder="請輸入領取人姓名" style="margin-top:10px"><input id="pickupDate" placeholder="請輸入預定日期(不含假日)" style="margin-top:10px"></div></div></div>
+    <div class="radio-card"><input type="radio" name="pickupMethod" value="郵局小包郵寄" onchange="updatePickupMethod()"><div style="width:100%"><div class="radio-title">郵局小包郵寄</div><div id="pickupMailBlock" class="conditional" style="display:none;margin-top:10px;padding:0;border:none;background:none"><input id="pickupRecipient" placeholder="請輸入收件人姓名"><input id="pickupAddress" placeholder="請輸入寄送地址" style="margin-top:10px"></div></div></div>
+  </div>
+
+  <div class="card">
+    <h2>五、付款資訊</h2>
+    <div class="total-box"><div class="label">最低捐款金額</div><div class="price">NT$ <span id="totalAmount">0</span></div></div>
+    <div class="donate-input-wrap">
+      <label>實際捐款金額<span class="required">*</span></label>
+      <input id="donateAmount" type="number" min="0" placeholder="請先選擇回饋方案" oninput="sanitizeDonateAmount()">
+      <div class="help">可輸入高於最低捐款金額的數字作為額外捐款，但不得低於系統計算的金額。</div>
+    </div>
+    <label>付款方式<span class="required">*</span></label>
+    <div class="grid2">
+      <div class="radio-card"><input type="radio" name="paymentMethod" value="信用卡" onchange="updatePaymentMethod()"><div class="radio-title">信用卡</div></div>
+      <div class="radio-card"><input type="radio" name="paymentMethod" value="匯款／轉帳" onchange="updatePaymentMethod()"><div class="radio-title">匯款／轉帳</div></div>
+    </div>
+    <div id="cardBlock" class="payment-detail"><label>信用卡末 4 碼<span class="required">*</span></label><input id="cardLast4" maxlength="4" inputmode="numeric" placeholder="例如：1234" oninput="this.value=this.value.replace(/\D/g,'').slice(0,4)"></div>
+    <div id="transferBlock" class="payment-detail"><label>匯款帳號末 5 碼<span class="required">*</span></label><input id="transferLast5" maxlength="5" inputmode="numeric" placeholder="例如：12345" oninput="this.value=this.value.replace(/\D/g,'').slice(0,5)"></div>
+    <button id="submitBtn" onclick="submitForm()">確認送出</button>
+  </div>
+
+  <div id="successBox" class="success-box"></div>
+</div>
+
+<script>
+// 高額捐款回饋方案已改為純文字說明（見頁面），前台不再提供互動選擇。
+let inventory = [];
+let selectedQty = {};
+
+function money(n){return Number(n||0).toLocaleString('zh-TW');}
+function getValue(id){return document.getElementById(id).value.trim();}
+function getRadio(name){const r=document.querySelector('input[name="'+name+'"]:checked');return r?r.value:'';}
+function getPlanStock(gift){const item=inventory.find(i=>i.gift===gift);return item?Number(item.stock||0):0;}
+
+function loadInventory(){
+  google.script.run
+    .withSuccessHandler(data=>{inventory=Array.isArray(data)?data:[];renderPlans();})
+    .withFailureHandler(err=>showErrors(['紀念品方案載入失敗：'+(err&&err.message?err.message:'請確認 Code.gs、庫存分頁名稱與部署版本。')]))
+    .getInventory();
+}
+loadInventory();
+
+function planMaxQty(plan){return (plan.gift==='小燈箱隨機×1')?40:10;}
+function optionHtml(stock,cap){
+  if(stock<=0)return '<option value="0">已額滿</option>';
+  const max=Math.min(stock,cap);
+  let html='';
+  for(let i=0;i<=max;i++)html+='<option value="'+i+'">'+i+'組</option>';
+  return html;
+}
+
+function renderPlans(){
+  const box=document.getElementById('planContainer');
+  box.innerHTML='';
+  inventory.forEach(plan=>{
+    const stock=Number(plan.stock||0);
+    const div=document.createElement('div');
+    div.className='plan-row'+(stock<=0?' soldout':'');
+    div.innerHTML=`<div><div class="gift">${plan.name?plan.name+'　':''}${plan.displayGift||plan.gift}</div><div class="amount">最低捐款金額：NT$${money(plan.amount)}</div><div class="stock">${stock>0?'剩餘：'+stock+'組':'【已額滿】'}</div></div><select class="qty-select" ${stock<=0?'disabled':''} onchange="updateQty('${encodeURIComponent(plan.gift)}', this.value)">${optionHtml(stock,planMaxQty(plan))}</select>`;
+    box.appendChild(div);
+  });
+  updateTotal();
+}
+
+function updateQty(encodedGift,value){selectedQty[decodeURIComponent(encodedGift)]=Number(value||0);updateTotal();}
+
+function getSelectedItems(){
+  return inventory.map(plan=>({name:plan.name,gift:plan.gift,displayGift:plan.displayGift||plan.gift,amount:Number(plan.amount||0),qty:Number(selectedQty[plan.gift]||0)})).filter(item=>item.qty>0);
+}
+function getPlanText(){
+  return getSelectedItems().map(item=>(item.name?item.name+'・':'')+item.amount+'元方案（'+item.displayGift+'） × '+item.qty+'組').join('、');
+}
+function calculateTotal(){
+  return getSelectedItems().reduce((sum,item)=>sum+(item.amount*item.qty),0);
+}
+function updateTotal(){
+  const total=calculateTotal();
+  document.getElementById('totalAmount').innerText=money(total);
+  const donate=document.getElementById('donateAmount');
+  if(total>0){
+    donate.placeholder='請輸入 ≥ NT$'+money(total);
+    const current=Number(donate.value||0);
+    if(!donate.value||current<total)donate.value=total;
+  }else{donate.placeholder='請先選擇回饋方案';donate.value='';}
+}
+function sanitizeDonateAmount(){const input=document.getElementById('donateAmount');input.value=String(input.value||'').replace(/[^0-9]/g,'');}
+
+function updateReceiptTitle(){
+  const type=getRadio('receiptTitleType');const input=document.getElementById('receiptTitle');
+  if(type==='same'){input.value=getValue('name');input.disabled=true;}
+  else if(type==='other'){input.disabled=false;if(input.value===getValue('name'))input.value='';}
+}
+document.getElementById('name').addEventListener('input',()=>{if(getRadio('receiptTitleType')==='same')document.getElementById('receiptTitle').value=getValue('name');});
+function updateReceiptMethod(){
+  const method=getRadio('receiptMethod');const address=document.getElementById('addressBlock');const idb=document.getElementById('idBlock');
+  address.style.display='none';idb.style.display='none';
+  if(method==='寄送紙本收據'){address.style.display='block';document.getElementById('addressLabel').innerHTML='收據寄送地址<span class="required">*</span>';}
+  if(method==='內部信封寄送'){address.style.display='block';document.getElementById('addressLabel').innerHTML='收據寄送地址／單位<span class="required">*</span>';}
+  if(method==='上傳國稅局不寄送紙本收據')idb.style.display='block';
+}
+function updatePaymentMethod(){
+  const method=getRadio('paymentMethod');document.getElementById('cardBlock').style.display=method==='信用卡'?'block':'none';document.getElementById('transferBlock').style.display=method==='匯款／轉帳'?'block':'none';
+  if(method!=='信用卡')document.getElementById('cardLast4').value='';if(method!=='匯款／轉帳')document.getElementById('transferLast5').value='';
+}
+function updateIdentity(){
+  const alumniBlock=document.getElementById('alumniBlock');
+  alumniBlock.style.display=(getValue('identity')==='校友')?'block':'none';
+}
+function updatePickupMethod(){
+  const method=getRadio('pickupMethod');
+  const unitBlock=document.getElementById('pickupUnitBlock');
+  const mailBlock=document.getElementById('pickupMailBlock');
+  unitBlock.style.display='none';mailBlock.style.display='none';
+  if(method==='系辦、行政單位領取')unitBlock.style.display='block';
+  if(method==='郵局小包郵寄')mailBlock.style.display='block';
+}
+function validPhone(phone){return /^(09\d{8}|0\d{1,2}-?\d{6,8}(#\d+|轉\d+)?)$/.test(phone);}
+function validEmail(email){return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);}
+function validate(){
+  const errors=[];
+  if(!document.getElementById('personalConsent').checked)errors.push('請勾選個人資料提供同意。');
+  if(!getValue('name'))errors.push('請填寫捐款單位／捐款者。');
+  const phone=getValue('phone');if(!phone)errors.push('請填寫手機號碼或其他聯絡市話。');else if(!validPhone(phone))errors.push('請輸入正確的聯絡電話格式。');
+  const email=getValue('email');if(!email)errors.push('請填寫電子郵件地址。');else if(!validEmail(email))errors.push('請輸入正確的電子郵件格式。');
+  if(!getValue('identity'))errors.push('請選擇捐款者身分。');
+  if(getValue('identity')==='校友'&&!getValue('alumniDept'))errors.push('請填寫畢業系所。');
+  if(!getRadio('receiptTitleType'))errors.push('請選擇收據抬頭名稱。');
+  if(getRadio('receiptTitleType')==='other'&&!getValue('receiptTitle'))errors.push('請填寫收據抬頭名稱。');
+  if(!getRadio('publicCredit'))errors.push('請選擇公開徵信。');
+  const receipt=getRadio('receiptMethod');if(!receipt)errors.push('請選擇收據寄送方式。');
+  if((receipt==='寄送紙本收據'||receipt==='內部信封寄送')&&!getValue('receiptAddress'))errors.push('請填寫收據寄送地址。');
+  if(receipt==='上傳國稅局不寄送紙本收據'&&!getValue('idNumber'))errors.push('請填寫身份證字號。');
+  const pickup=getRadio('pickupMethod');if(!pickup)errors.push('請選擇紀念品領取方式。');
+  if(pickup==='系辦、行政單位領取'&&(!getValue('pickupUnit')||!getValue('pickupCampusUnit')||!getValue('pickupPickerName')||!getValue('pickupDate')))errors.push('請填寫領取單位、欲領取紀念品之校內單位、領取人姓名與預定日期。');
+  if(pickup==='郵局小包郵寄'&&(!getValue('pickupRecipient')||!getValue('pickupAddress')))errors.push('請填寫收件人姓名與寄送地址。');
+  const selected=getSelectedItems();const total=calculateTotal();const donateAmount=Number(getValue('donateAmount')||0);
+  if(selected.length===0)errors.push('請至少選擇一項捐款回饋方案。');
+  if(!donateAmount)errors.push('請輸入實際捐款金額。');else if(donateAmount<total)errors.push('實際捐款金額不得低於最低捐款金額 NT$'+money(total)+'。');
+  const pay=getRadio('paymentMethod');if(!pay)errors.push('請選擇付款方式。');
+  if(pay==='信用卡'&&!/^\d{4}$/.test(getValue('cardLast4')))errors.push('請輸入信用卡末 4 碼。');
+  if(pay==='匯款／轉帳'&&!/^\d{5}$/.test(getValue('transferLast5')))errors.push('請輸入匯款帳號末 5 碼。');
+  return errors;
+}
+function showErrors(errors){const box=document.getElementById('errorBox');box.innerHTML='<b>請修正以下欄位：</b><br>'+errors.map(e=>'• '+e).join('<br>');box.style.display='block';box.scrollIntoView({behavior:'smooth',block:'center'});}
+function showServerError(err){const message=err&&err.message?err.message:'送出失敗，請稍後再試。';showErrors([message]);document.getElementById('submitBtn').disabled=false;document.getElementById('submitBtn').textContent='確認送出';}
+function submitForm(){
+  const errors=validate();if(errors.length){showErrors(errors);return;}document.getElementById('errorBox').style.display='none';
+  const total=calculateTotal(),donateAmount=Number(getValue('donateAmount')),payment=getRadio('paymentMethod'),code=payment==='信用卡'?getValue('cardLast4'):getValue('transferLast5'),planText=getPlanText();
+  const confirmText='請確認以下資訊：\n\n回饋方案：'+planText+'\n\n最低捐款金額：NT$ '+money(total)+'\n實際捐款金額：NT$ '+money(donateAmount)+'\n付款方式：'+payment+'\n'+(payment==='信用卡'?'信用卡末4碼：':'匯款帳號末5碼：')+code+'\n\n是否確認送出？';
+  if(!confirm(confirmText))return;
+  const btn=document.getElementById('submitBtn');btn.disabled=true;btn.textContent='送出中…';
+  const data={name:getValue('name'),internalUnit:getValue('internalUnit'),phone:getValue('phone'),email:getValue('email'),identity:getValue('identity'),graduateDept:getValue('alumniDept'),referrer:getValue('referrer'),receiptTitle:getValue('receiptTitle'),publicCredit:getRadio('publicCredit'),receiptMethod:getRadio('receiptMethod'),receiptAddress:getValue('receiptAddress'),idNumber:getValue('idNumber'),items:getSelectedItems(),secretaryService:(function(){var el=document.getElementById('secretaryService');return el?el.checked:false;})(),pickupMethod:getRadio('pickupMethod'),pickupUnit:getValue('pickupUnit'),pickupCampusUnit:getValue('pickupCampusUnit'),pickupPickerName:getValue('pickupPickerName'),pickupDate:getValue('pickupDate'),pickupRecipient:getValue('pickupRecipient'),pickupAddress:getValue('pickupAddress'),donateAmount:donateAmount,paymentMethod:payment,cardLast4:getValue('cardLast4'),transferLast5:getValue('transferLast5')};
+  google.script.run.withSuccessHandler(showSuccess).withFailureHandler(showServerError).submitOrder(data);
+}
+function showSuccess(result){
+  const box=document.getElementById('successBox');
+  const payGuide=result.paymentMethod==='信用卡'?`<div class="pay-guide"><b>信用卡付款示意</b><br><br>請依照學校提供之信用卡付款頁面完成付款。<br><a href="https://ctbc.tw/RuzbiB" target="_blank" rel="noopener noreferrer">https://ctbc.tw/RuzbiB</a></div>`:`<div class="pay-guide"><b>請轉帳至以下帳號：</b><br><br>匯款銀行：元大銀行 長庚分行<br>戶名：長庚大學<br>代碼：806<br>帳號：00108100045611</div>`;
+  box.innerHTML=`<div class="success-title">🎉 資料送出成功</div><p style="text-align:center">感謝您的支持。</p><div class="success-card"><b>回饋方案：</b><br>${result.planText||getPlanText()}<br><br><b>最低捐款金額：</b><br>NT$${money(result.planTotal||calculateTotal())}<br><br><b>實際捐款金額：</b><br>NT$${money(result.donateAmount||getValue('donateAmount'))}<br><br><b>付款方式：</b><br>${result.paymentMethod}</div>${payGuide}`;
+  box.style.display='block';box.scrollIntoView({behavior:'smooth',block:'start'});
+  document.getElementById('submitBtn').disabled=false;document.getElementById('submitBtn').textContent='確認送出';
+}
+</script>
+</body>
+</html>

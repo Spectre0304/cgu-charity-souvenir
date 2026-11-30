@@ -1,0 +1,12 @@
+# 絕對不要上傳：試算表匯出、名單、截圖、金鑰
+*.xlsx
+*.xls
+*.csv
+*.png
+*.jpg
+*.jpeg
+*.pdf
+.clasp.json
+.clasprc.json
+.env
+.DS_Store
